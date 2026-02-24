@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baracuda-chroma"
+version = "1.0.0"
+description = "Bluetooth RGB controller for the Razer Barracuda X Chroma (2022)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "bleak>=0.21.0,<3.0",
+]
+
+[project.scripts]
+baracuda-chroma = "baracuda_chroma.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]
+
+[tool.setuptools.packages.find]
+include = ["baracuda_chroma*"]
